@@ -1,0 +1,20 @@
+data/
+Empty shelf detection.v15-version-13-1050-img-no-augmentation.yolov11/
+retail-stockout.v2-v2.yolov11/
+
+.venv/
+
+# Artifacts, weights & outputs
+runs/
+# models/
+# outputs/
+logs/
+*.pt
+*.onnx
+*.db
+*.zip
+
+# Python caches
+__pycache__/
+*.py[cod]
+.pytest_cache/

@@ -1,0 +1,41 @@
+# Training configuration for Retail Shelf Stockout Detector (YOLO11)
+
+# Base model & dataset
+model: yolo11n.pt              # Options: yolo11n.pt (fast/CPU-friendly), yolo11s.pt (higher accuracy)
+data: data/merged/data.yaml
+
+# Training schedule
+epochs: 60
+patience: 15                  # Early stopping if val mAP plateaus
+imgsz: 640
+batch: 16                     # Lower to 8 if running on CPU or low-VRAM GPU
+device: null                  # null = auto-select GPU (0) if available, else CPU
+workers: 4
+seed: 42
+
+# Optimizer & learning rate
+optimizer: auto
+lr0: 0.01
+lrf: 0.01
+cos_lr: true
+
+# Augmentations (shelf-safe: no upside-down flips)
+mosaic: 1.0
+close_mosaic: 10
+fliplr: 0.5
+flipud: 0.0
+degrees: 0.0
+scale: 0.5
+translate: 0.1
+hsv_h: 0.015
+hsv_s: 0.7
+hsv_v: 0.4
+erasing: 0.4
+
+# Output & logging
+project: runs/detect
+name: shelf_void_yolo11n
+exist_ok: false
+val: true
+plots: true
+save: true

@@ -1,0 +1,43 @@
+# Optional shelf ROI zone definitions using normalized [x, y] coordinates (0.0 to 1.0).
+# When `enabled: false` or `zones` is empty, the full frame is treated as a single shelf zone.
+
+enabled: false
+
+defaults:
+  low_stock_pct: 10.0        # >= 10% empty area triggers LOW_STOCK
+  critical_pct: 25.0         # >= 25% empty area triggers CRITICAL_STOCKOUT
+  min_void_count: 1          # Minimum void boxes required inside zone to trigger
+
+zones:
+  - id: top_shelf
+    name: Top Shelf
+    polygon:
+      - [0.02, 0.05]
+      - [0.98, 0.05]
+      - [0.98, 0.35]
+      - [0.02, 0.35]
+    low_stock_pct: 10.0
+    critical_pct: 25.0
+    min_void_count: 1
+
+  - id: middle_shelf
+    name: Middle Shelf
+    polygon:
+      - [0.02, 0.36]
+      - [0.98, 0.36]
+      - [0.98, 0.66]
+      - [0.02, 0.66]
+    low_stock_pct: 10.0
+    critical_pct: 25.0
+    min_void_count: 1
+
+  - id: bottom_shelf
+    name: Bottom Shelf
+    polygon:
+      - [0.02, 0.67]
+      - [0.98, 0.67]
+      - [0.98, 0.95]
+      - [0.02, 0.95]
+    low_stock_pct: 10.0
+    critical_pct: 25.0
+    min_void_count: 1

@@ -1,0 +1,9 @@
+# Inference & evaluation configuration for Retail Shelf Stockout Detector
+
+weights: models/best.pt
+data: data/merged/data.yaml
+imgsz: 640
+conf: 0.25
+iou: 0.50
+max_det: 300
+device: null                  # null = auto-select GPU if available, else CPU
